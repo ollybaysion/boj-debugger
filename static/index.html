@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BOJ 디버거 — AI 코드 분석</title>
+  <link rel="stylesheet" href="css/debugger.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/cpp.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+
+  <header class="header">
+    <h1 class="header-title">BOJ 디버거</h1>
+    <p class="header-desc">백준 문제 번호와 코드를 입력하면 AI가 버그를 분석합니다</p>
+  </header>
+
+  <main class="container">
+
+    <!-- INPUT PANEL -->
+    <section class="panel input-panel">
+      <h2 class="panel-title">입력</h2>
+
+      <div class="form-group">
+        <label for="problemId">문제 번호</label>
+        <div class="problem-input-row">
+          <input type="number" id="problemId" placeholder="예: 1000" min="1000" />
+          <button id="fetchBtn" class="btn btn-secondary">문제 불러오기</button>
+        </div>
+      </div>
+
+      <!-- Problem Preview -->
+      <div id="problemPreview" class="problem-preview hidden">
+        <div class="problem-header">
+          <span id="problemTier" class="tier-badge"></span>
+          <strong id="problemTitle"></strong>
+        </div>
+        <div id="problemDesc" class="problem-desc"></div>
+        <div class="problem-meta">
+          <span id="problemTime"></span>
+          <span id="problemMemory"></span>
+        </div>
+        <div id="problemTags" class="problem-tags"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="codeInput">코드 (C++)</label>
+        <textarea id="codeInput" rows="20" placeholder="#include <cstdio>&#10;&#10;int main() {&#10;    // 여기에 코드를 붙여넣으세요&#10;    return 0;&#10;}" spellcheck="false"></textarea>
+      </div>
+
+      <div class="form-group model-select">
+        <label>모델</label>
+        <div class="radio-group">
+          <label class="radio-label">
+            <input type="radio" name="model" value="sonnet" checked />
+            Sonnet 4.5 (권장)
+          </label>
+          <label class="radio-label">
+            <input type="radio" name="model" value="haiku" />
+            Haiku 4.5 (빠름)
+          </label>
+        </div>
+      </div>
+
+      <button id="analyzeBtn" class="btn btn-primary" disabled>분석 시작</button>
+    </section>
+
+    <!-- OUTPUT PANEL -->
+    <section class="panel output-panel">
+      <h2 class="panel-title">분석 결과</h2>
+      <div id="outputArea" class="output-area">
+        <div class="output-placeholder">
+          문제 번호와 코드를 입력한 후 "분석 시작"을 누르세요.
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>Powered by <a href="https://www.anthropic.com" target="_blank">Claude API</a> &middot;
+    <a href="https://ollybaysion.github.io/awesome-Algorithm/" target="_blank">Algorithm 학습 대시보드</a></p>
+  </footer>
+
+  <script src="js/debugger.js"></script>
+</body>
+</html>
